@@ -10,11 +10,12 @@ function ProtectedRoute({ children }) {
     if (!user) {
       navigate("/login");
     }
-  }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!user) return null;
   return children;
 }
+  
 
 function Navbar({ cart, showChat, setShowChat }) {
   const navigate = useNavigate();
@@ -582,7 +583,7 @@ function Dashboard({ cart, addToCart }) {
     fetch("https://bookgenie-backend-v9ux.onrender.com/books")
       .then((res) => res.json())
       .then((data) => setBooks(data));
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (selectedBook) {
@@ -792,7 +793,7 @@ function AdminDashboard() {
     fetchStats();
     fetchBooks();
     fetchUsers();
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchStats = async () => {
     const res = await fetch("https://bookgenie-backend-v9ux.onrender.com/admin/stats", {
