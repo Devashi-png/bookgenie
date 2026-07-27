@@ -97,7 +97,7 @@ function Home() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("http://localhost:5000/trending")
+    fetch("https://bookgenie-backend-v9ux.onrender.com/trending")
       .then((res) => res.json())
       .then((data) => setTrendingBooks(data));
   }, []);
@@ -191,8 +191,8 @@ function Login() {
     setLoading(true);
     try {
       const url = isLogin
-        ? "http://localhost:5000/login"
-        : "http://localhost:5000/signup";
+        ? "https://bookgenie-backend-v9ux.onrender.com/login"
+         :"https://bookgenie-backend-v9ux.onrender.com/signup";
 
       const body = isLogin
         ? { email, password }
@@ -579,14 +579,14 @@ function Dashboard({ cart, addToCart }) {
 
   useEffect(() => {
     if (!user) { navigate("/login"); return; }
-    fetch("http://localhost:5000/books")
+    fetch("https://bookgenie-backend-v9ux.onrender.com/books")
       .then((res) => res.json())
       .then((data) => setBooks(data));
   }, []);
 
   useEffect(() => {
     if (selectedBook) {
-      fetch(`http://localhost:5000/reviews/${selectedBook._id}`)
+      fetch(`https://bookgenie-backend-v9ux.onrender.com/reviews/${selectedBook._id}`)
         .then((res) => res.json())
         .then((data) => setReviews(data));
     }
@@ -666,7 +666,7 @@ function Dashboard({ cart, addToCart }) {
               if (!userRating) { setReviewError("Please select a rating!"); return; }
               if (!userReview.trim()) { setReviewError("Please write a review!"); return; }
               const token = localStorage.getItem("token");
-              const res = await fetch("http://localhost:5000/reviews", {
+              const res = await fetch("https://bookgenie-backend-v9ux.onrender.com/reviews", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "authorization": token },
                 body: JSON.stringify({ bookId: selectedBook._id, rating: userRating, review: userReview })
@@ -795,7 +795,7 @@ function AdminDashboard() {
   }, []);
 
   const fetchStats = async () => {
-    const res = await fetch("http://localhost:5000/admin/stats", {
+    const res = await fetch("https://bookgenie-backend-v9ux.onrender.com/admin/stats", {
       headers: { authorization: token }
     });
     const data = await res.json();
@@ -803,7 +803,7 @@ function AdminDashboard() {
   };
 
   const fetchBooks = async () => {
-    const res = await fetch("http://localhost:5000/admin/books", {
+    const res = await fetch("https://bookgenie-backend-v9ux.onrender.com/admin/books", {
       headers: { authorization: token }
     });
     const data = await res.json();
@@ -811,7 +811,7 @@ function AdminDashboard() {
   };
 
   const fetchUsers = async () => {
-    const res = await fetch("http://localhost:5000/admin/users", {
+    const res = await fetch("https://bookgenie-backend-v9ux.onrender.com/admin/users", {
       headers: { authorization: token }
     });
     const data = await res.json();
@@ -823,7 +823,7 @@ function AdminDashboard() {
       setMessage("❌ Please fill all required fields!");
       return;
     }
-    const res = await fetch("http://localhost:5000/admin/books", {
+    const res = await fetch("https://bookgenie-backend-v9ux.onrender.com/admin/books", {
       method: "POST",
       headers: { "Content-Type": "application/json", authorization: token },
       body: JSON.stringify({ ...newBook, price: Number(newBook.price), rating: Number(newBook.rating) })
@@ -837,7 +837,7 @@ function AdminDashboard() {
 
   const handleDeleteBook = async (id) => {
     if (!window.confirm("Are you sure you want to delete this book?")) return;
-    const res = await fetch(`http://localhost:5000/admin/books/${id}`, {
+    const res = await fetch(`https://bookgenie-backend-v9ux.onrender.com/admin/books/${id}`, {
       method: "DELETE",
       headers: { authorization: token }
     });
@@ -1064,7 +1064,7 @@ function ChatBot({ showChat, setShowChat }) {
     setInput("");
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/ai-chat", {
+      const res = await fetch("https://bookgenie-backend-v9ux.onrender.com/ai-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: input }),
