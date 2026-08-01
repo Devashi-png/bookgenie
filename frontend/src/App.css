@@ -426,6 +426,8 @@ h2 {
   .book-card {
     width: 100%;
     padding: 12px;
+    box-sizing: border-box;
+    min-height: auto;
   }
 
   .book-img {
@@ -435,10 +437,12 @@ h2 {
 
   .book-card h3 {
     font-size: 13px;
+    margin: 6px 0;
   }
 
   .book-card p {
     font-size: 11px;
+    margin: 3px 0;
   }
 
   .btn {
@@ -462,18 +466,31 @@ h2 {
     width: 90%;
   }
 
-  /* CART PAGE */
-  .cart-item button {
-    font-size: 20px !important;
-    padding: 5px 10px !important;
-    background: #fee2e2 !important;
-    border-radius: 6px !important;
-    color: #dc2626 !important;
-    border: none !important;
-    cursor: pointer !important;
+  /* CART REMOVE BUTTON — visible on mobile */
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5px;
+    gap: 8px;
   }
 
-  /* CHECKOUT PAGE */
+  .cart-item button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    background: #fee2e2 !important;
+    border: 2px solid #dc2626 !important;
+    border-radius: 8px !important;
+    color: #dc2626 !important;
+    font-size: 18px !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* CHECKOUT — single column */
   .checkout-grid {
     grid-template-columns: 1fr !important;
   }
@@ -490,13 +507,17 @@ h2 {
     margin: 0 auto;
   }
 
-  /* DASHBOARD WELCOME */
+  /* DASHBOARD */
   .dashboard-welcome {
     padding: 15px;
   }
 
   .dashboard-welcome h2 {
     font-size: 20px;
+  }
+
+  .dashboard-container {
+    padding: 10px;
   }
 
   /* LOGIN */
@@ -514,5 +535,10 @@ h2 {
   /* SECTION TITLE */
   .section-title {
     font-size: 20px;
+  }
+
+  /* APP PADDING */
+  .App {
+    padding: 10px;
   }
 }
