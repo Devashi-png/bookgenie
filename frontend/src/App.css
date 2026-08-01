@@ -381,3 +381,138 @@ h2 {
 .footer a:hover {
   color: white;
 }
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 15px;
+    gap: 10px;
+  }
+
+  .navbar div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .toggle-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    margin-left: 0 !important;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 30px 15px;
+  }
+
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  /* BOOK CARDS — 2 per row */
+  .book-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 10px;
+  }
+
+  .book-card {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .book-img {
+    width: 80px;
+    height: 110px;
+  }
+
+  .book-card h3 {
+    font-size: 13px;
+  }
+
+  .book-card p {
+    font-size: 11px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  /* GENRE FILTERS */
+  .genre-filters {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .genre-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* SEARCH */
+  .search {
+    width: 90%;
+  }
+
+  /* CART PAGE */
+  .cart-item button {
+    font-size: 20px !important;
+    padding: 5px 10px !important;
+    background: #fee2e2 !important;
+    border-radius: 6px !important;
+    color: #dc2626 !important;
+    border: none !important;
+    cursor: pointer !important;
+  }
+
+  /* CHECKOUT PAGE */
+  .checkout-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* BOOK DETAIL */
+  .book-detail {
+    flex-direction: column;
+    padding: 20px 15px;
+  }
+
+  .book-detail img {
+    width: 120px;
+    height: 170px;
+    margin: 0 auto;
+  }
+
+  /* DASHBOARD WELCOME */
+  .dashboard-welcome {
+    padding: 15px;
+  }
+
+  .dashboard-welcome h2 {
+    font-size: 20px;
+  }
+
+  /* LOGIN */
+  .login-container {
+    margin: 30px 15px;
+    padding: 25px 20px;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 20px 15px;
+    font-size: 13px;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 20px;
+  }
+}
