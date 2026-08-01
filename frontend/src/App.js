@@ -25,7 +25,7 @@ function Navbar({ cart, showChat, setShowChat }) {
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
-    navigate("/login");
+    navigate("/");
   };
 
   return (
