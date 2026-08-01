@@ -326,7 +326,7 @@ function CheckoutPage({ cart, totalPrice, setCart }) {
     <div style={{ maxWidth: "900px", margin: "40px auto", padding: "0 20px" }}>
       <h2 className="section-title">💳 Checkout</h2>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "30px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "30px" }} className="checkout-grid">
         <div style={{
           background: "#fffbeb",
           borderRadius: "16px",
